@@ -119,8 +119,7 @@ export class NasheedAudioEngine {
       if (!this.audioEl) {
         const el = new Audio();
         el.preload = 'none';
-        el.crossOrigin = 'anonymous';
-        el.volume = 0.42;
+        el.volume = 0.08;
         el.onended = () => {
           if (!this.playing) return;
           this.trackIndex = (this.trackIndex + 1) % this.tracks.length;
@@ -183,7 +182,7 @@ export class NasheedAudioEngine {
       Math.max(0.0001, this.masterGain.gain.value),
       now
     );
-    this.masterGain?.gain.linearRampToValueAtTime(0.22, now + 1.8);
+    this.masterGain?.gain.linearRampToValueAtTime(0.04, now + 1.8);
 
     this.scheduleNextPhrase();
     return true;

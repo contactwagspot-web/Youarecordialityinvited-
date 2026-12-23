@@ -54,6 +54,7 @@ export interface QuranAudioTrack {
   label: string;
   reciter: string;
   url: string;
+  fallbackUrl: string;
 }
 
 export const QURAN_SURAH_TRACKS: readonly QuranAudioTrack[] = [
@@ -61,18 +62,21 @@ export const QURAN_SURAH_TRACKS: readonly QuranAudioTrack[] = [
     id: 'al-fatihah',
     label: 'Surah Al-Fatihah',
     reciter: 'Mishary Rashid Alafasy',
-    url: 'https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/1.mp3',
+    url: 'https://cdn.mp3quran.net/audio/mishary-alafasy/r1/001.mp3',
+    fallbackUrl: 'https://download.quranicaudio.com/quran/mishaari_raashid_al_3afaasee/001.mp3',
   },
   {
     id: 'ar-rum-21',
     label: 'Surah Ar-Rum 30:21',
     reciter: 'Mishary Rashid Alafasy',
-    url: 'https://cdn.islamic.network/quran/audio/128/ar.alafasy/3430.mp3',
+    url: 'https://everyayah.com/data/Alafasy_128kbps/030021.mp3',
+    fallbackUrl: 'https://everyayah.com/data/Alafasy_64kbps/030021.mp3',
   },
   {
     id: 'ar-rahman',
     label: 'Surah Ar-Rahman',
     reciter: 'Mishary Rashid Alafasy',
-    url: 'https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/55.mp3',
+    url: 'https://cdn.mp3quran.net/audio/mishary-alafasy/r1/055.mp3',
+    fallbackUrl: 'https://download.quranicaudio.com/quran/mishaari_raashid_al_3afaasee/055.mp3',
   },
 ] as const;
