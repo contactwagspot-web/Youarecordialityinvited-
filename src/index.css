@@ -1,0 +1,274 @@
+@import "tailwindcss";
+
+@theme {
+  --color-burgundy-950: #140206;
+  --color-burgundy-900: #22040a;
+  --color-burgundy-850: #2f060f;
+  --color-burgundy-800: #3d0914;
+  --color-burgundy-700: #550d1c;
+  --color-burgundy-600: #6f1225;
+  --color-ivory-50: #fdf8ef;
+  --color-ivory-100: #f7ecd8;
+  --color-ivory-200: #ecdaba;
+  --color-ivory-300: #dec499;
+  --color-gold-100: #f7e6b8;
+  --color-gold-200: #ecd18e;
+  --color-gold-300: #d8b36b;
+  --color-gold-400: #c19546;
+  --color-gold-500: #9f7531;
+  --color-gold-600: #77531c;
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-engraved: "Cinzel", Georgia, "Times New Roman", serif;
+}
+
+@layer base {
+  html {
+    background-color: #160206;
+    color: #f7ecd8;
+    scroll-behavior: auto;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: #fbf7f0;
+    color: #3d0914;
+    font-family: var(--font-display);
+    overflow-x: clip;
+    margin: 0;
+    min-height: 100svh;
+  }
+}
+
+/* White & ivory editorial theme surfaces */
+.bg-ivory-canvas {
+  background-color: #fcf9f3;
+  background-image:
+    radial-gradient(ellipse 75% 45% at 50% 0%, rgba(255, 255, 255, 0.95) 0%, rgba(252, 249, 243, 0) 68%),
+    radial-gradient(ellipse 70% 50% at 50% 100%, rgba(216, 179, 107, 0.09) 0%, transparent 72%);
+}
+
+.cotton-paper-sheet {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(180deg, #ffffff 0%, #fdfaf4 55%, #f9f3e8 100%);
+  box-shadow:
+    0 24px 60px rgba(74, 15, 28, 0.08),
+    0 4px 16px rgba(74, 15, 28, 0.05);
+}
+
+.cotton-flap-surface {
+  background-color: #faf5ec;
+  background-image:
+    linear-gradient(180deg, #ffffff 0%, #f6efe3 100%);
+}
+
+/* Tri-fold paper mechanics */
+.paper-fold-perspective {
+  perspective: 1400px;
+  perspective-origin: 50% 45%;
+}
+
+.paper-flap {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform;
+}
+
+/* Luxury velvet & ornamental surfaces */
+.bg-royal-burgundy {
+  background-color: #1b0308;
+  background-image:
+    radial-gradient(ellipse 85% 55% at 50% 0%, rgba(164, 96, 38, 0.22), transparent 62%),
+    radial-gradient(ellipse 65% 48% at 15% 42%, rgba(92, 14, 30, 0.45), transparent 68%),
+    radial-gradient(ellipse 65% 48% at 85% 58%, rgba(92, 14, 30, 0.42), transparent 68%),
+    linear-gradient(180deg, #160206 0%, #24050c 38%, #1e0309 74%, #120105 100%);
+}
+
+.velvet-door-surface {
+  background-color: #460814;
+  background-image:
+    radial-gradient(circle at 30% 25%, rgba(126, 22, 41, 0.62) 0%, rgba(74, 8, 21, 0.92) 48%, rgba(39, 3, 10, 0.98) 100%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 214, 150, 0.015) 0px,
+      rgba(255, 214, 150, 0.015) 1px,
+      transparent 1px,
+      transparent 7px
+    );
+}
+
+.velvet-door-inner {
+  background-color: #3a0610;
+  background-image:
+    radial-gradient(circle at 50% 45%, rgba(96, 15, 31, 0.68) 0%, rgba(44, 5, 13, 0.98) 100%);
+}
+
+.ivory-parchment {
+  background-color: #f6ead4;
+  background-image:
+    radial-gradient(ellipse 90% 80% at 50% 18%, rgba(255, 250, 238, 0.95) 0%, rgba(245, 231, 204, 0.94) 55%, rgba(232, 211, 174, 0.98) 100%),
+    repeating-linear-gradient(
+      -35deg,
+      rgba(159, 117, 49, 0.018) 0px,
+      rgba(159, 117, 49, 0.018) 1px,
+      transparent 1px,
+      transparent 9px
+    );
+}
+
+.gold-foil-text {
+  background: linear-gradient(
+    180deg,
+    #f9ebbf 0%,
+    #dfc077 45%,
+    #b88b3d 85%,
+    #e8cb82 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-ribbon-band {
+  background: linear-gradient(
+    180deg,
+    #c69745 0%,
+    #f3db9e 28%,
+    #d4aa5a 56%,
+    #a87b30 84%,
+    #dfc079 100%
+  );
+  box-shadow:
+    0 5px 14px rgba(10, 1, 3, 0.55),
+    inset 0 1px 0 rgba(255, 248, 220, 0.65),
+    inset 0 -1px 0 rgba(88, 56, 12, 0.55);
+}
+
+.islamic-lattice-bg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23d8b36b' stroke-opacity='0.09' stroke-width='0.75'%3E%3Cpath d='M32 0 L41 23 L64 32 L41 41 L32 64 L23 41 L0 32 L23 23 Z'/%3E%3Ccircle cx='32' cy='32' r='10'/%3E%3Cpath d='M0 0 L12 12 M64 0 L52 12 M0 64 L12 52 M64 64 L52 52'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 64px 64px;
+}
+
+/* 3D Gatefold Card Mechanics */
+.card-stage-perspective {
+  perspective: 1850px;
+  perspective-origin: 50% 48%;
+}
+
+.card-3d-body {
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+.gatefold-door {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.gatefold-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.gatefold-face-back {
+  transform: rotateY(180deg);
+}
+
+/* Subtle swaying chandelier & warm flicker */
+@keyframes candleFlicker {
+  0%, 100% {
+    opacity: 0.78;
+    transform: scale(1);
+  }
+  38% {
+    opacity: 0.94;
+    transform: scale(1.04);
+  }
+  65% {
+    opacity: 0.72;
+    transform: scale(0.98);
+  }
+}
+
+@keyframes gentleSway {
+  0%, 100% {
+    transform: rotate(-1.2deg);
+  }
+  50% {
+    transform: rotate(1.2deg);
+  }
+}
+
+@keyframes scrollCueFloat {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.78;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 1;
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.animate-candle-flicker {
+  animation: candleFlicker 4.4s ease-in-out infinite;
+}
+
+.animate-gentle-sway {
+  transform-origin: top center;
+  animation: gentleSway 7.5s ease-in-out infinite;
+}
+
+.animate-scroll-cue {
+  animation: scrollCueFloat 2.4s ease-in-out infinite;
+}
+
+.cta-gold-button {
+  position: relative;
+  overflow: hidden;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 200ms ease,
+              border-color 200ms ease;
+}
+
+.cta-gold-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 244, 210, 0.32),
+    transparent
+  );
+  transform: translateX(-160%) skewX(-18deg);
+  transition: none;
+  pointer-events: none;
+}
+
+.cta-gold-button:hover::after {
+  animation: shimmerSweep 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-candle-flicker,
+  .animate-gentle-sway,
+  .animate-scroll-cue {
+    animation: none;
+  }
+}

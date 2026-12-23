@@ -1,0 +1,6 @@
+{
+  "name": "Minha & Ehsan — Wedding Invitation",
+  "description": "Luxury 3D animated Muslim wedding invitation for Dr. Minha Subair and Ehsan Basheer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
