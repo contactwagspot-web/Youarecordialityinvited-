@@ -1,4 +1,6 @@
 export const WEDDING_DETAILS = {
+  bismillahArabic: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
+  bismillahTransliteration: 'Bismillahir Rahmanir Raheem',
   eyebrow: 'Together with their families',
   bride: {
     name: 'Dr. Minha Subair',
@@ -20,6 +22,8 @@ export const WEDDING_DETAILS = {
   venueName: 'Keechery Holy Family Church Auditorium',
   directionsLabel: 'GET DIRECTIONS',
   mapsUrl: 'https://maps.app.goo.gl/1FtwQegNC9xXX2yX8?g_st=ic',
+  inshaAllahArabic: 'إن شاء الله',
+  inshaAllahTransliteration: 'Insha Allah',
   coupleShort: 'Minha & Ehsan',
   footerCredit: 'Crafted with love by ZEVAR',
 } as const;
@@ -33,3 +37,42 @@ export const OPENING_SEQUENCE = {
     return `/assets/opening/frame_${String(clamped).padStart(3, '0')}.webp`;
   },
 } as const;
+
+export const QURAN_BLESSING = {
+  photoUrl: '/src/assets/images/quran_wedding_blessing_1798047403424.jpg',
+  photoAlt:
+    'Open illuminated Holy Quran resting on a carved dark walnut wooden rehal stand beside a softly glowing pierced brass candle lantern, burgundy velvet drapery, and delicate crimson rose petals on ivory marble',
+  arabicVerse:
+    'وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً',
+  translation:
+    'And of His signs is that He created for you from yourselves mates that you may find tranquillity in them; and He placed between you affection and mercy.',
+  reference: 'Surah Ar-Rum · 30:21',
+} as const;
+
+export interface QuranAudioTrack {
+  id: string;
+  label: string;
+  reciter: string;
+  url: string;
+}
+
+export const QURAN_SURAH_TRACKS: readonly QuranAudioTrack[] = [
+  {
+    id: 'al-fatihah',
+    label: 'Surah Al-Fatihah',
+    reciter: 'Mishary Rashid Alafasy',
+    url: 'https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/1.mp3',
+  },
+  {
+    id: 'ar-rum-21',
+    label: 'Surah Ar-Rum 30:21',
+    reciter: 'Mishary Rashid Alafasy',
+    url: 'https://cdn.islamic.network/quran/audio/128/ar.alafasy/3430.mp3',
+  },
+  {
+    id: 'ar-rahman',
+    label: 'Surah Ar-Rahman',
+    reciter: 'Mishary Rashid Alafasy',
+    url: 'https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/55.mp3',
+  },
+] as const;

@@ -19,6 +19,7 @@
   --color-gold-600: #77531c;
   --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-engraved: "Cinzel", Georgia, "Times New Roman", serif;
+  --font-arabic: "Amiri", "Traditional Arabic", Georgia, serif;
 }
 
 @layer base {
@@ -265,10 +266,69 @@
   animation: shimmerSweep 0.9s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+@keyframes quranBreath {
+  0%, 100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.045) translate3d(-0.6%, -0.8%, 0);
+  }
+}
+
+@keyframes quranLanternGlow {
+  0%, 100% {
+    opacity: 0.12;
+    transform: scale(0.97);
+  }
+  42% {
+    opacity: 0.34;
+    transform: scale(1.05);
+  }
+  70% {
+    opacity: 0.18;
+    transform: scale(1);
+  }
+}
+
+@keyframes quranCandleSheen {
+  0% {
+    transform: translateX(-135%) skewX(-18deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.45;
+  }
+  52% {
+    opacity: 0.18;
+  }
+  100% {
+    transform: translateX(340%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.animate-quran-breath {
+  animation: quranBreath 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-quran-lantern {
+  animation: quranLanternGlow 4.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-quran-sheen {
+  animation: quranCandleSheen 9.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-candle-flicker,
   .animate-gentle-sway,
-  .animate-scroll-cue {
+  .animate-scroll-cue,
+  .animate-quran-breath,
+  .animate-quran-lantern,
+  .animate-quran-sheen {
     animation: none;
   }
 }

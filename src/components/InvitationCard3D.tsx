@@ -68,7 +68,7 @@ export function InvitationCard3D() {
         <div className="h-px w-full bg-gradient-to-r from-transparent via-[#c9a356]/55 to-transparent" />
       </div>
 
-      <div className="paper-fold-perspective mx-auto w-full max-w-[560px]">
+      <div className="paper-fold-perspective relative z-20 mx-auto w-full max-w-[560px]">
         <div
           ref={cardRef}
           data-testid="invitation-card-3d"
@@ -110,6 +110,26 @@ export function InvitationCard3D() {
                   opacity: textOpacity,
                 }}
               >
+                {/* Opening Bismillah inside the invitation card */}
+                <div className="mb-3 flex flex-col items-center">
+                  <p
+                    dir="rtl"
+                    lang="ar"
+                    className="pb-1 text-[clamp(1.55rem,5.4vw,2.15rem)] font-bold leading-[1.78] text-[#4c0b19]"
+                    style={{ fontFamily: 'var(--font-arabic)' }}
+                  >
+                    {WEDDING_DETAILS.bismillahArabic}
+                  </p>
+                  <p
+                    className="mt-1.5 text-[10px] font-medium tracking-[0.2em] text-[#8a6128] sm:text-[11px]"
+                    style={{ fontFamily: 'var(--font-engraved)' }}
+                  >
+                    {WEDDING_DETAILS.bismillahTransliteration}
+                  </p>
+                </div>
+
+                <GoldOrnamentDivider dark className="my-3.5 sm:my-4" />
+
                 <p
                   className="text-[11px] font-medium tracking-[0.2em] uppercase text-[#8a6128] sm:text-xs"
                   style={{ fontFamily: 'var(--font-engraved)' }}
@@ -117,10 +137,8 @@ export function InvitationCard3D() {
                   {WEDDING_DETAILS.eyebrow}
                 </p>
 
-                <GoldOrnamentDivider dark className="my-4 sm:my-5" />
-
                 {/* Bride */}
-                <div className="space-y-1.5">
+                <div className="mt-4 space-y-1.5 sm:mt-5">
                   <h2
                     className="text-[clamp(1.75rem,6vw,2.5rem)] font-semibold leading-[1.15] text-[#4c0b19]"
                     style={{
@@ -139,7 +157,7 @@ export function InvitationCard3D() {
                 </div>
 
                 {/* Ampersand divider */}
-                <div className="my-3.5 flex items-center gap-3 sm:my-4" aria-hidden="true">
+                <div className="my-3 flex items-center gap-3 sm:my-4" aria-hidden="true">
                   <span className="h-px w-8 bg-[#c9a356]/60" />
                   <span
                     className="text-2xl italic text-[#9f7531] sm:text-3xl"
@@ -176,7 +194,7 @@ export function InvitationCard3D() {
                   {WEDDING_DETAILS.inviteLine}
                 </p>
 
-                <GoldOrnamentDivider dark className="my-5 sm:my-6" />
+                <GoldOrnamentDivider dark className="my-4 sm:my-5" />
 
                 {/* Date & Time */}
                 <div className="space-y-1 tabular-nums">
@@ -195,7 +213,7 @@ export function InvitationCard3D() {
                 </div>
 
                 {/* Venue */}
-                <div className="mt-5 space-y-1 sm:mt-6">
+                <div className="mt-4 space-y-1 sm:mt-5">
                   <p
                     className="text-[10px] font-semibold tracking-[0.24em] uppercase text-[#9a7235] sm:text-[11px]"
                     style={{ fontFamily: 'var(--font-engraved)' }}
@@ -210,6 +228,25 @@ export function InvitationCard3D() {
                     }}
                   >
                     {WEDDING_DETAILS.venueName}
+                  </p>
+                </div>
+
+                {/* Closing Insha Allah inside the invitation card */}
+                <GoldOrnamentDivider dark className="mt-5 mb-3 sm:mt-6" />
+                <div className="flex flex-col items-center">
+                  <p
+                    dir="rtl"
+                    lang="ar"
+                    className="pb-1 text-[clamp(1.5rem,5vw,2rem)] font-bold leading-[1.58] text-[#4c0b19]"
+                    style={{ fontFamily: 'var(--font-arabic)' }}
+                  >
+                    {WEDDING_DETAILS.inshaAllahArabic}
+                  </p>
+                  <p
+                    className="mt-1.5 text-[10px] font-medium tracking-[0.24em] text-[#8a6128] sm:text-[11px]"
+                    style={{ fontFamily: 'var(--font-engraved)' }}
+                  >
+                    {WEDDING_DETAILS.inshaAllahTransliteration}
                   </p>
                 </div>
               </div>

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { OPENING_SEQUENCE } from '../data/weddingDetails';
+import { WEDDING_DETAILS, OPENING_SEQUENCE } from '../data/weddingDetails';
 import {
   buildLoadPriorityOrder,
   computeFrameIndex,
@@ -10,6 +10,7 @@ import {
 
 interface OpeningWebpSequenceProps {
   onProgressChange?: (progress: number) => void;
+  onFirstInteract?: () => void;
 }
 
 /**
@@ -20,7 +21,10 @@ interface OpeningWebpSequenceProps {
  * scrolling forward or backward scrubs smoothly on desktop and iPhone Safari
  * without codec seek stutter or blank flashes.
  */
-export function OpeningWebpSequence({ onProgressChange }: OpeningWebpSequenceProps) {
+export function OpeningWebpSequence({
+  onProgressChange,
+  onFirstInteract,
+}: OpeningWebpSequenceProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const onProgressRef = useRef(onProgressChange);
@@ -40,6 +44,8 @@ export function OpeningWebpSequence({ onProgressChange }: OpeningWebpSequencePro
   const [loadedCount, setLoadedCount] = useState(0);
   const [currentFrame, setCurrentFrame] = useState(0);
   const [scrollStarted, setScrollStarted] = useState(false);
+  const [cardOpening, setCardOpening] = useState(false);
+  const [nearEnd, setNearEnd] = useState(false);
   const [hasError, setHasError] = useState(false);
 
   // Progressive frame preloader (frame 0 & last frame first, then evenly spaced keyframes)
@@ -125,6 +131,8 @@ export function OpeningWebpSequence({ onProgressChange }: OpeningWebpSequencePro
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let lastReportedFrame = -1;
     let lastReportedStarted = false;
+    let lastReportedOpening = false;
+    let lastReportedNearEnd = false;
 
     const updateTargetFromScroll = () => {
       const section = sectionRef.current;
@@ -138,6 +146,18 @@ export function OpeningWebpSequence({ onProgressChange }: OpeningWebpSequencePro
       if (started !== lastReportedStarted) {
         lastReportedStarted = started;
         setScrollStarted(started);
+      }
+
+      const opening = progress >= 0.28;
+      if (opening !== lastReportedOpening) {
+        lastReportedOpening = opening;
+        setCardOpening(opening);
+      }
+
+      const ending = progress >= 0.72;
+      if (ending !== lastReportedNearEnd) {
+        lastReportedNearEnd = ending;
+        setNearEnd(ending);
       }
     };
 
@@ -187,6 +207,7 @@ export function OpeningWebpSequence({ onProgressChange }: OpeningWebpSequencePro
     <section
       ref={sectionRef}
       aria-label="Wedding invitation opening animation"
+      onClick={onFirstInteract}
       className="relative h-[270vh] w-full bg-[#160206]"
     >
       <div className="sticky top-0 h-[100svh] w-full overflow-hidden bg-[#160206]">
@@ -220,11 +241,88 @@ export function OpeningWebpSequence({ onProgressChange }: OpeningWebpSequencePro
           </div>
         )}
 
-        {/* Quiet bottom scrim for scroll cue */}
+        {/* Top soft burgundy gradient scrim + permanent visible Bismillah calligraphy */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#160206]/75 via-[#160206]/30 to-transparent"
+          className={`pointer-events-none absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-[#160206]/86 via-[#160206]/48 to-transparent transition-opacity duration-500 sm:h-40 ${
+            cardOpening ? 'lg:opacity-30' : 'opacity-100'
+          }`}
         />
+        <div
+          data-testid="opening-bismillah"
+          className={`pointer-events-none absolute z-10 flex flex-col items-center px-4 text-center transition-all duration-700 ${
+            cardOpening
+              ? 'inset-x-0 top-4 lg:inset-x-auto lg:left-2 lg:top-1/2 lg:w-[136px] lg:-translate-y-1/2 lg:px-1 xl:left-3 xl:w-[168px]'
+              : 'inset-x-0 top-4 sm:top-6'
+          }`}
+        >
+          <p
+            dir="rtl"
+            lang="ar"
+            className={`pb-1 font-bold text-[#f7e2a8] transition-all duration-700 ${
+              cardOpening
+                ? 'text-[clamp(1.45rem,5.4vw,2.25rem)] leading-[1.78] lg:text-[1.18rem] lg:leading-[1.85] xl:text-[1.32rem]'
+                : 'text-[clamp(1.45rem,5.4vw,2.25rem)] leading-[1.78]'
+            }`}
+            style={{
+              fontFamily: 'var(--font-arabic)',
+              textShadow: '0 2px 14px rgba(14, 1, 4, 0.95), 0 0 24px rgba(216, 179, 107, 0.25)',
+            }}
+          >
+            {WEDDING_DETAILS.bismillahArabic}
+          </p>
+          <p
+            className={`mt-1.5 font-medium text-[#f2dba2]/92 transition-all duration-700 ${
+              cardOpening
+                ? 'text-[10px] tracking-[0.22em] sm:text-[11px] lg:max-w-[126px] lg:text-[8.5px] lg:leading-relaxed lg:tracking-[0.18em] xl:max-w-[158px] xl:text-[9px]'
+                : 'text-[10px] tracking-[0.22em] sm:text-[11px]'
+            }`}
+            style={{
+              fontFamily: 'var(--font-engraved)',
+              textShadow: '0 2px 10px rgba(14, 1, 4, 0.95)',
+            }}
+          >
+            {WEDDING_DETAILS.bismillahTransliteration}
+          </p>
+        </div>
+
+        {/* Quiet bottom scrim */}
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#160206]/88 via-[#160206]/42 to-transparent transition-opacity duration-500 ${
+            cardOpening ? 'lg:opacity-30' : 'opacity-100'
+          }`}
+        />
+
+        {/* Insha Allah gracefully revealed near the end of the opening animation */}
+        <div
+          data-testid="opening-insha-allah"
+          aria-hidden={!nearEnd}
+          className={`pointer-events-none absolute z-10 flex flex-col items-center px-4 text-center transition-all duration-700 inset-x-0 bottom-6 lg:inset-x-auto lg:right-2 lg:bottom-auto lg:top-1/2 lg:w-[136px] lg:-translate-y-1/2 lg:px-1 xl:right-3 xl:w-[168px] ${
+            nearEnd ? 'translate-y-0 opacity-100 lg:-translate-y-1/2' : 'translate-y-3 opacity-0 lg:-translate-y-[42%]'
+          }`}
+        >
+          <p
+            dir="rtl"
+            lang="ar"
+            className="pb-1 text-[clamp(1.65rem,5.5vw,2.35rem)] font-bold leading-[1.58] text-[#f7e2a8] lg:text-[1.45rem] xl:text-[1.68rem]"
+            style={{
+              fontFamily: 'var(--font-arabic)',
+              textShadow: '0 2px 14px rgba(14, 1, 4, 0.95)',
+            }}
+          >
+            {WEDDING_DETAILS.inshaAllahArabic}
+          </p>
+          <p
+            className="mt-1.5 text-[10px] font-medium tracking-[0.24em] text-[#f2dba2]/92 sm:text-[11px] lg:text-[9px] lg:tracking-[0.2em] xl:text-[10px]"
+            style={{
+              fontFamily: 'var(--font-engraved)',
+              textShadow: '0 2px 10px rgba(14, 1, 4, 0.95)',
+            }}
+          >
+            {WEDDING_DETAILS.inshaAllahTransliteration}
+          </p>
+        </div>
 
         {/* Delicate scroll cue — fades out immediately as user scrolls */}
         <div

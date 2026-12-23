@@ -1,5 +1,6 @@
 import { MapPin } from 'lucide-react';
 import { WEDDING_DETAILS } from '../data/weddingDetails';
+import { ClosingInshaAllah } from './ClosingInshaAllah';
 import { GoldOrnamentDivider } from './WeddingDecorations';
 
 export function VenueAndFooter() {
@@ -9,7 +10,7 @@ export function VenueAndFooter() {
       <section
         id="venue"
         aria-label="Wedding Venue"
-        className="relative bg-[#fbf7f0] px-5 pt-4 pb-20 sm:px-6 sm:pb-24"
+        className="relative bg-[#fbf7f0] px-5 pt-4 pb-12 sm:px-6 sm:pb-16"
       >
         <div className="relative z-30 mx-auto flex max-w-lg flex-col items-center text-center">
           <div className="flex w-full flex-col items-center rounded-[4px] border border-[#d8bd86]/65 bg-white px-6 py-12 shadow-[0_14px_40px_rgba(74,15,28,0.06)] sm:px-12 sm:py-14">
@@ -58,6 +59,9 @@ export function VenueAndFooter() {
           </div>
         </div>
       </section>
+
+      {/* Closing Islamic Blessing before final footer */}
+      <ClosingInshaAllah />
 
       {/* Minimal, clean ivory footer */}
       <footer className="relative bg-[#f4ede1] px-6 py-11 text-center">
