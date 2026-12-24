@@ -82,6 +82,8 @@ export function OpeningWebpSequence({
           canvas.width = OPENING_SEQUENCE.frameWidth;
           canvas.height = OPENING_SEQUENCE.frameHeight;
         }
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
         lastDrawnFrameRef.current = idx;
       }
@@ -289,23 +291,23 @@ export function OpeningWebpSequence({
         {/* Quiet bottom scrim */}
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#160206]/88 via-[#160206]/42 to-transparent transition-opacity duration-500 ${
-            cardOpening ? 'lg:opacity-30' : 'opacity-100'
+          className={`pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#160206]/88 via-[#160206]/38 to-transparent transition-all duration-500 ${
+            nearEnd ? 'h-24 lg:h-36 lg:opacity-30' : cardOpening ? 'h-32 lg:h-36 lg:opacity-30' : 'h-36 opacity-100'
           }`}
         />
 
-        {/* Insha Allah gracefully revealed near the end of the opening animation */}
+        {/* Insha Allah gracefully revealed near the end of the opening animation — tucked low below the card venue */}
         <div
           data-testid="opening-insha-allah"
           aria-hidden={!nearEnd}
-          className={`pointer-events-none absolute z-10 flex flex-col items-center px-4 text-center transition-all duration-700 inset-x-0 bottom-6 lg:inset-x-auto lg:right-2 lg:bottom-auto lg:top-1/2 lg:w-[136px] lg:-translate-y-1/2 lg:px-1 xl:right-3 xl:w-[168px] ${
+          className={`pointer-events-none absolute z-10 flex flex-col items-center px-4 text-center transition-all duration-700 inset-x-0 bottom-[max(0.5rem,env(safe-area-inset-bottom))] lg:inset-x-auto lg:right-2 lg:bottom-auto lg:top-1/2 lg:w-[136px] lg:-translate-y-1/2 lg:px-1 xl:right-3 xl:w-[168px] ${
             nearEnd ? 'translate-y-0 opacity-100 lg:-translate-y-1/2' : 'translate-y-3 opacity-0 lg:-translate-y-[42%]'
           }`}
         >
           <p
             dir="rtl"
             lang="ar"
-            className="pb-1 text-[clamp(1.65rem,5.5vw,2.35rem)] font-bold leading-[1.58] text-[#f7e2a8] lg:text-[1.45rem] xl:text-[1.68rem]"
+            className="text-[clamp(1.3rem,4.4vw,1.9rem)] font-bold leading-[1.32] text-[#f7e2a8] lg:text-[1.45rem] lg:leading-[1.58] xl:text-[1.68rem]"
             style={{
               fontFamily: 'var(--font-arabic)',
               textShadow: '0 2px 14px rgba(14, 1, 4, 0.95)',
@@ -314,7 +316,7 @@ export function OpeningWebpSequence({
             {WEDDING_DETAILS.inshaAllahArabic}
           </p>
           <p
-            className="mt-1.5 text-[10px] font-medium tracking-[0.24em] text-[#f2dba2]/92 sm:text-[11px] lg:text-[9px] lg:tracking-[0.2em] xl:text-[10px]"
+            className="mt-0.5 text-[9.5px] font-medium tracking-[0.22em] text-[#f2dba2]/92 sm:text-[10.5px] lg:mt-1.5 lg:text-[9px] lg:tracking-[0.2em] xl:text-[10px]"
             style={{
               fontFamily: 'var(--font-engraved)',
               textShadow: '0 2px 10px rgba(14, 1, 4, 0.95)',

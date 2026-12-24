@@ -79,6 +79,89 @@
   will-change: transform;
 }
 
+/* Realistic rolled wedding invitation scroll surfaces */
+.scroll-parchment-sheet {
+  background-color: #fffdf8;
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(168, 132, 76, 0.08) 0%,
+      rgba(255, 253, 248, 0.96) 5%,
+      #ffffff 50%,
+      rgba(255, 253, 248, 0.96) 95%,
+      rgba(168, 132, 76, 0.08) 100%
+    ),
+    linear-gradient(
+      180deg,
+      #f6eddc 0%,
+      #fffdf8 12%,
+      #ffffff 50%,
+      #fffdf8 88%,
+      #f6eddc 100%
+    );
+}
+
+.scroll-cylinder-body {
+  background-image: linear-gradient(
+    180deg,
+    #4b0918 0%,
+    #781329 3%,
+    #e5cfa5 7%,
+    #fffdf5 24%,
+    #f9f0de 42%,
+    #e6d0a4 64%,
+    #c5a269 83%,
+    #8c6630 94%,
+    #4b0918 100%
+  );
+}
+
+.scroll-cylinder-seam {
+  background-image: repeating-linear-gradient(
+    180deg,
+    rgba(130, 90, 32, 0.14) 0px,
+    rgba(130, 90, 32, 0.14) 1.5px,
+    transparent 1.5px,
+    transparent 10px
+  );
+}
+
+.scroll-finial-gold {
+  background-image: linear-gradient(
+    180deg,
+    #6d4c17 0%,
+    #c59b49 18%,
+    #f9ebb8 36%,
+    #ebd089 52%,
+    #b6893a 76%,
+    #5f3f11 100%
+  );
+}
+
+.scroll-ribbon-burgundy {
+  background-image: linear-gradient(
+    180deg,
+    #28030b 0%,
+    #570b1b 16%,
+    #8a1932 34%,
+    #a82442 46%,
+    #761228 66%,
+    #3d0612 88%,
+    #1f0208 100%
+  );
+}
+
+.scroll-bow-loop {
+  background-image: linear-gradient(
+    145deg,
+    #8b601e 0%,
+    #d5af5e 24%,
+    #faebc0 46%,
+    #e0bc70 68%,
+    #9f7328 100%
+  );
+}
+
 /* Luxury velvet & ornamental surfaces */
 .bg-royal-burgundy {
   background-color: #1b0308;

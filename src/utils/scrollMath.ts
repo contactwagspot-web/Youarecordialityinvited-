@@ -221,3 +221,72 @@ export function computePaperFoldState(
   };
 }
 
+export interface ScrollChoreography {
+  /** Normalized raw progress [0..1] */
+  progress: number;
+  /** Vertical entrance offset in vh units (14vh -> 0vh centered) */
+  settleVh: number;
+  /** Subtle dimensional scale during entrance */
+  scrollScale: number;
+  /** Center bow untie factor [0 = tied tight, 1 = loops relaxed/untied] */
+  bowUntie: number;
+  /** Ribbon horizontal slide-away offset in percent [0 -> 128] */
+  ribbonSlidePct: number;
+  /** Ribbon opacity [1 = wrapped, 0 = slid off] */
+  ribbonOpacity: number;
+  /** Ribbon subtle scale lift while loosening [1.0 -> 1.08] */
+  ribbonLiftScale: number;
+  /** Unroll factor [0 = tightly rolled at center, 1 = fully unrolled open] */
+  unroll: number;
+  /** Top & bottom parchment clip inset percentage [48.5 = closed -> 0 = fully open] */
+  clipInsetPct: number;
+  /** Continuous roller revolution angle in degrees (top spins backward, bottom forward) */
+  rollDeg: number;
+  /** Seam stripe translation offset in px simulating physical cylinder rolling */
+  rollTextureShiftPx: number;
+  /** Contact shadow darkness underneath rollers [0.38 tight -> 0.13 flat open] */
+  lipShadowOpacity: number;
+  /** Dynamic scroll elevation drop shadow */
+  scrollShadowOpacity: number;
+  /** Inner parchment reveal opacity so clip-path physically unveils text */
+  innerSurfaceOpacity: number;
+}
+
+/**
+ * Physically grounded scroll-controlled choreography for a dual-roller rolled
+ * wedding invitation scroll:
+ *   0.00 - 0.16 : Rolled parchment scroll glides into center presentation position
+ *   0.14 - 0.30 : Satin ribbon bow loosens and unties
+ *   0.22 - 0.42 : Wrapped ribbon band slides gracefully away off the scroll
+ *   0.38 - 0.88 : Both cylindrical rollers spin & travel apart symmetrically,
+ *                 physically unrolling the ivory parchment to reveal real HTML text
+ *   0.88 - 1.00 : Scroll rests serenely open with turned gold finials top & bottom
+ */
+export function computeScrollChoreography(progress: number): ScrollChoreography {
+  const p = clamp(progress, 0, 1);
+
+  const settleT = easeOutCubic(normalizeRange(p, 0, 0.16));
+  const bowUntieT = easeInOutCubic(normalizeRange(p, 0.14, 0.30));
+  const ribbonSlideT = easeInOutCubic(normalizeRange(p, 0.22, 0.42));
+  const ribbonFadeT = easeOutCubic(normalizeRange(p, 0.30, 0.43));
+  const unrollT = easeInOutCubic(normalizeRange(p, 0.38, 0.88));
+  const innerSurfaceT = easeOutCubic(normalizeRange(p, 0.36, 0.48));
+
+  return {
+    progress: p,
+    settleVh: lerp(14, 0, settleT),
+    scrollScale: lerp(0.9, 1.0, settleT),
+    bowUntie: bowUntieT,
+    ribbonSlidePct: lerp(0, 128, ribbonSlideT),
+    ribbonOpacity: 1 - ribbonFadeT,
+    ribbonLiftScale: lerp(1.0, 1.08, bowUntieT),
+    unroll: unrollT,
+    clipInsetPct: lerp(46.8, 0, unrollT),
+    rollDeg: lerp(0, 720, unrollT),
+    rollTextureShiftPx: lerp(0, 180, unrollT),
+    lipShadowOpacity: lerp(0.38, 0.13, unrollT),
+    scrollShadowOpacity: lerp(0.16, 0.26, settleT) - lerp(0, 0.08, unrollT),
+    innerSurfaceOpacity: innerSurfaceT,
+  };
+}
+

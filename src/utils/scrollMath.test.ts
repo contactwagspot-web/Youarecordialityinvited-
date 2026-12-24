@@ -7,6 +7,7 @@ import {
   computeFrameIndex,
   computePaperFoldState,
   computePetalIntensity,
+  computeScrollChoreography,
   computeStickyProgress,
   findNearestLoadedFrame,
 } from './scrollMath';
@@ -116,4 +117,51 @@ test('computePaperFoldState starts folded below view and unfolds flat by center 
   assert.equal(flat.bottomFlapDeg, 0);
   assert.equal(flat.textOpacity, 1);
   assert.equal(flat.liftPx, 0);
+});
+
+test('computeScrollChoreography settles, unties ribbon, slides ribbon away, rotates rollers, and unrolls symmetrically', () => {
+  const initial = computeScrollChoreography(0);
+  const settled = computeScrollChoreography(0.16);
+  const untying = computeScrollChoreography(0.26);
+  const ribbonGone = computeScrollChoreography(0.44);
+  const midUnroll = computeScrollChoreography(0.63);
+  const open = computeScrollChoreography(0.95);
+
+  // Starts rolled and tied with ribbon centered
+  assert.equal(initial.settleVh, 14);
+  assert.equal(initial.bowUntie, 0);
+  assert.equal(initial.ribbonSlidePct, 0);
+  assert.equal(initial.ribbonOpacity, 1);
+  assert.equal(initial.unroll, 0);
+  assert.equal(initial.rollDeg, 0);
+  assert.equal(initial.clipInsetPct, 46.8);
+
+  // Settled in center before ribbon releases
+  assert.equal(settled.settleVh, 0);
+  assert.equal(settled.scrollScale, 1);
+  assert.equal(settled.unroll, 0);
+
+  // Ribbon untying and starting to slide off while scroll stays closed
+  assert.ok(untying.bowUntie > 0.5);
+  assert.ok(untying.ribbonSlidePct > 0);
+  assert.equal(untying.unroll, 0);
+
+  // Ribbon completely cleared before major unrolling
+  assert.equal(ribbonGone.ribbonOpacity, 0);
+  assert.ok(ribbonGone.unroll > 0);
+
+  // Mid-unroll: rollers spinning and expanding parchment smoothly
+  assert.ok(midUnroll.unroll > 0.35 && midUnroll.unroll < 0.7);
+  assert.ok(midUnroll.rollDeg > 200 && midUnroll.rollDeg < 520);
+  assert.ok(midUnroll.clipInsetPct > 10 && midUnroll.clipInsetPct < 35);
+  assert.equal(midUnroll.innerSurfaceOpacity, 1);
+
+  // Fully open: zero clip inset, 2 full rotations, ribbon gone
+  assert.equal(open.unroll, 1);
+  assert.equal(open.clipInsetPct, 0);
+  assert.equal(open.rollDeg, 720);
+  assert.equal(open.ribbonOpacity, 0);
+
+  // Reverse determinism
+  assert.deepEqual(computeScrollChoreography(0.63), midUnroll);
 });

@@ -57,7 +57,7 @@ export function QuranBlessingSection({
       ref={sectionRef}
       id="quran-blessing"
       aria-label="Quran blessing"
-      className="relative bg-[#fbf7f0] px-5 pt-2 pb-14 sm:px-6 sm:pb-20"
+      className="relative z-30 bg-[#fbf7f0] px-5 pt-10 pb-14 sm:px-6 sm:pt-14 sm:pb-20"
     >
       <div
         className={`relative z-30 mx-auto flex max-w-[560px] flex-col items-center text-center transition-all duration-[850ms] ease-out ${
