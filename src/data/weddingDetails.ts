@@ -15,7 +15,7 @@ export const WEDDING_DETAILS = {
     mother: 'Noorjahan',
   },
   inviteLine: 'Cordially invite you to celebrate their wedding',
-  date: '14 March 2027',
+  date: '21 March 2027',
   time: '11:30 AM',
   venueLabel: 'Venue',
   venueSectionTitle: 'Wedding Venue',
