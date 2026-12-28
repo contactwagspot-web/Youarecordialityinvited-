@@ -9,7 +9,7 @@ import { GoldOrnamentDivider } from './WeddingDecorations';
  * color, height, and prominence.
  */
 const EQUAL_COUPLE_NAME_CLASS =
-  'text-[clamp(1.22rem,3.9vw,1.55rem)] font-semibold leading-[1.2] tracking-[0.02em] text-[#4c0b19] opacity-100';
+  'text-[clamp(1.26rem,4vw,1.58rem)] font-semibold leading-[1.2] tracking-[0.02em] text-[#36060f] opacity-100';
 const EQUAL_COUPLE_NAME_STYLE = {
   fontFamily: 'var(--font-display)',
   textWrap: 'balance' as const,
@@ -305,20 +305,20 @@ export function InvitationCard3D() {
                   {WEDDING_DETAILS.eyebrow}
                 </p>
 
-                {/* Bride — STRICTLY EQUAL typography to Groom */}
+                {/* Groom — FIRST, STRICTLY EQUAL typography to Bride */}
                 <div className="mt-2 space-y-0.5 sm:mt-2.5">
                   <h2
-                    data-testid="bride-name"
+                    data-testid="groom-name"
                     className={EQUAL_COUPLE_NAME_CLASS}
                     style={EQUAL_COUPLE_NAME_STYLE}
                   >
-                    {WEDDING_DETAILS.bride.name}
+                    {WEDDING_DETAILS.groom.name}
                   </h2>
                   <p
-                    className="text-[12.5px] italic leading-snug text-[#6b4232] sm:text-[14.5px]"
+                    className="text-[12px] italic leading-snug text-[#5b3527] sm:text-[13.5px]"
                     style={{ fontFamily: 'var(--font-display)' }}
                   >
-                    {WEDDING_DETAILS.bride.parentsLine}
+                    {WEDDING_DETAILS.groom.parentsLine}
                   </p>
                 </div>
 
@@ -334,20 +334,20 @@ export function InvitationCard3D() {
                   <span className="h-px w-8 bg-[#c9a356]/65" />
                 </div>
 
-                {/* Groom — STRICTLY EQUAL typography to Bride */}
+                {/* Bride — SECOND, STRICTLY EQUAL typography to Groom (petite Dr. keeps visual length balanced) */}
                 <div className="space-y-0.5">
                   <h2
-                    data-testid="groom-name"
+                    data-testid="bride-name"
                     className={EQUAL_COUPLE_NAME_CLASS}
                     style={EQUAL_COUPLE_NAME_STYLE}
                   >
-                    {WEDDING_DETAILS.groom.name}
+                    <span className="text-[0.8em] font-semibold">Dr.</span> Minha Subair
                   </h2>
                   <p
-                    className="text-[12.5px] italic leading-snug text-[#6b4232] sm:text-[14.5px]"
+                    className="text-[12px] italic leading-snug text-[#5b3527] sm:text-[13.5px]"
                     style={{ fontFamily: 'var(--font-display)' }}
                   >
-                    {WEDDING_DETAILS.groom.parentsLine}
+                    {WEDDING_DETAILS.bride.parentsLine}
                   </p>
                 </div>
 

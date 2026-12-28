@@ -24,7 +24,7 @@ export const WEDDING_DETAILS = {
   mapsUrl: 'https://maps.app.goo.gl/1FtwQegNC9xXX2yX8?g_st=ic',
   inshaAllahArabic: 'إن شاء الله',
   inshaAllahTransliteration: 'Insha Allah',
-  coupleShort: 'Minha & Ehsan',
+  coupleShort: 'Ehsan & Minha',
   footerCredit: 'Crafted with love by ZEVAR',
 } as const;
 
