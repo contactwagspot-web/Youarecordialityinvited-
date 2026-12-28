@@ -9,7 +9,7 @@ import { GoldOrnamentDivider } from './WeddingDecorations';
  * color, height, and prominence.
  */
 const EQUAL_COUPLE_NAME_CLASS =
-  'text-[clamp(1.55rem,5.2vw,2.2rem)] font-semibold leading-[1.18] tracking-[0.01em] text-[#4c0b19]';
+  'text-[clamp(1.22rem,3.9vw,1.55rem)] font-semibold leading-[1.2] tracking-[0.02em] text-[#4c0b19] opacity-100';
 const EQUAL_COUPLE_NAME_STYLE = {
   fontFamily: 'var(--font-display)',
   textWrap: 'balance' as const,
@@ -315,7 +315,7 @@ export function InvitationCard3D() {
                     {WEDDING_DETAILS.bride.name}
                   </h2>
                   <p
-                    className="text-[13.5px] italic leading-snug text-[#6b4232] sm:text-[15.5px]"
+                    className="text-[12.5px] italic leading-snug text-[#6b4232] sm:text-[14.5px]"
                     style={{ fontFamily: 'var(--font-display)' }}
                   >
                     {WEDDING_DETAILS.bride.parentsLine}
@@ -326,7 +326,7 @@ export function InvitationCard3D() {
                 <div className="my-1 flex items-center gap-3 sm:my-1.5" aria-hidden="true">
                   <span className="h-px w-8 bg-[#c9a356]/65" />
                   <span
-                    className="text-lg italic text-[#9f7531] sm:text-xl"
+                    className="text-base italic text-[#9f7531] sm:text-lg"
                     style={{ fontFamily: 'var(--font-display)' }}
                   >
                     &amp;
@@ -344,7 +344,7 @@ export function InvitationCard3D() {
                     {WEDDING_DETAILS.groom.name}
                   </h2>
                   <p
-                    className="text-[13.5px] italic leading-snug text-[#6b4232] sm:text-[15.5px]"
+                    className="text-[12.5px] italic leading-snug text-[#6b4232] sm:text-[14.5px]"
                     style={{ fontFamily: 'var(--font-display)' }}
                   >
                     {WEDDING_DETAILS.groom.parentsLine}
