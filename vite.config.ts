@@ -4,11 +4,52 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
+const DEFAULT_SITE_URL =
+  'https://ais-pre-dbxyq3ys5ikgsuly22rzse-1039092541382.asia-southeast1.run.app';
+
+function normalizeOrigin(raw?: string): string | null {
+  if (!raw) return null;
+  const trimmed = raw.trim().replace(/\/+$/, '');
+  if (!trimmed || trimmed === 'MY_APP_URL') return null;
+  // Never emit internal authenticated dev preview hosts into public share cards
+  if (trimmed.includes('ais-dev-') || trimmed.includes('localhost') || trimmed.includes('127.0.0.1')) {
+    return null;
+  }
+  return trimmed.startsWith('http://') || trimmed.startsWith('https://')
+    ? trimmed.replace(/^http:\/\//, 'https://')
+    : `https://${trimmed}`;
+}
+
+function resolveSiteOrigin(): string {
+  return (
+    normalizeOrigin(process.env.VITE_SITE_URL) ||
+    normalizeOrigin(process.env.SITE_URL) ||
+    normalizeOrigin(process.env.VERCEL_PROJECT_PRODUCTION_URL) ||
+    normalizeOrigin(process.env.VERCEL_URL) ||
+    normalizeOrigin(process.env.APP_URL) ||
+    DEFAULT_SITE_URL
+  );
+}
+
 export default defineConfig(() => {
+  const siteOrigin = resolveSiteOrigin();
+
   return {
     plugins: [
       react(),
       tailwindcss(),
+      // Stamps the deployed HTTPS canonical origin directly into index.html so
+      // WhatsApp, Facebook, Instagram, Telegram, and X crawlers read exact
+      // absolute URLs from the initial HTML response without running JavaScript.
+      {
+        name: 'resolve-social-meta-origin',
+        transformIndexHtml(html: string): string {
+          if (siteOrigin === DEFAULT_SITE_URL) {
+            return html;
+          }
+          return html.replaceAll(DEFAULT_SITE_URL, siteOrigin);
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.
