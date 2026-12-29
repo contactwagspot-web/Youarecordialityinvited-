@@ -10,8 +10,8 @@ export const WEDDING_DETAILS = {
   },
   groom: {
     name: 'Ehsan Basheer',
-    parentsLine: 'Son of Mr. P. Basheer and Noorjahan',
-    father: 'Mr. P. Basheer',
+    parentsLine: 'Son of Mr. P.K.M. Basheer and Noorjahan',
+    father: 'Mr. P.K.M. Basheer',
     mother: 'Noorjahan',
   },
   inviteLine: 'Cordially invite you to celebrate their wedding',
