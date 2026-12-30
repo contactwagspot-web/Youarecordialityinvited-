@@ -49,34 +49,8 @@ export const QURAN_BLESSING = {
   reference: 'Surah Ar-Rum · 30:21',
 } as const;
 
-export interface QuranAudioTrack {
-  id: string;
-  label: string;
-  reciter: string;
-  url: string;
-  fallbackUrl: string;
-}
-
-export const QURAN_SURAH_TRACKS: readonly QuranAudioTrack[] = [
-  {
-    id: 'al-fatihah',
-    label: 'Surah Al-Fatihah',
-    reciter: 'Mishary Rashid Alafasy',
-    url: 'https://cdn.mp3quran.net/audio/mishary-alafasy/r1/001.mp3',
-    fallbackUrl: 'https://download.quranicaudio.com/quran/mishaari_raashid_al_3afaasee/001.mp3',
-  },
-  {
-    id: 'ar-rum-21',
-    label: 'Surah Ar-Rum 30:21',
-    reciter: 'Mishary Rashid Alafasy',
-    url: 'https://everyayah.com/data/Alafasy_128kbps/030021.mp3',
-    fallbackUrl: 'https://everyayah.com/data/Alafasy_64kbps/030021.mp3',
-  },
-  {
-    id: 'ar-rahman',
-    label: 'Surah Ar-Rahman',
-    reciter: 'Mishary Rashid Alafasy',
-    url: 'https://cdn.mp3quran.net/audio/mishary-alafasy/r1/055.mp3',
-    fallbackUrl: 'https://download.quranicaudio.com/quran/mishaari_raashid_al_3afaasee/055.mp3',
-  },
-] as const;
+export const NASHEED_AUDIO = {
+  title: 'Tabsirah Nasheed',
+  url: '/assets/aistudio/vidssave.com_20Tabsirah_20_Slowed_20__20reverb__20__20nasheed_20128KBPS_5e63e311.mp3',
+  type: 'audio/mpeg',
+} as const;

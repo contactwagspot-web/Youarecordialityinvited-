@@ -1,29 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
-import { BookOpen, Pause, Play, SkipForward } from 'lucide-react';
+import { BookOpen } from 'lucide-react';
 import { QURAN_BLESSING } from '../data/weddingDetails';
 import { GoldOrnamentDivider } from './WeddingDecorations';
 
-interface QuranBlessingSectionProps {
-  isPlaying: boolean;
-  activeTrackLabel: string | null;
-  onToggleAudio: () => void;
-  onNextTrack: () => void;
-}
-
 /**
- * Serene animated Holy Quran centerpiece placed gracefully between the folded
+ * Serene animated Holy Quran centerpiece placed gracefully between the rolled
  * paper invitation card and the Venue directions section.
  *
  * Uses strictly GPU-composited animations (gentle slow Ken Burns breathing zoom,
  * soft flickering brass lantern candlelight glow, and a subtle diagonal golden
  * shimmer across the open gilded pages) that honor `prefers-reduced-motion`.
  */
-export function QuranBlessingSection({
-  isPlaying,
-  activeTrackLabel,
-  onToggleAudio,
-  onNextTrack,
-}: QuranBlessingSectionProps) {
+export function QuranBlessingSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [visible, setVisible] = useState(false);
   const [imgFailed, setImgFailed] = useState(false);
@@ -146,39 +134,6 @@ export function QuranBlessingSection({
             </p>
           </figcaption>
         </figure>
-
-        {/* Subtle interactive Surah recitation controls */}
-        <div className="mt-6 flex items-center justify-center gap-2.5">
-          <button
-            type="button"
-            onClick={onToggleAudio}
-            data-testid="quran-audio-toggle"
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[2px] border border-[#c9a356]/75 bg-white px-5 py-2.5 text-[11px] font-semibold tracking-[0.18em] uppercase text-[#4c0b19] shadow-[0_6px_18px_rgba(74,15,28,0.06)] transition-colors duration-200 hover:border-[#9f7531] hover:bg-[#faf3e6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9f7531] whitespace-nowrap"
-            style={{ fontFamily: 'var(--font-engraved)' }}
-          >
-            {isPlaying ? (
-              <Pause className="h-3.5 w-3.5 shrink-0 text-[#8a6128]" aria-hidden="true" />
-            ) : (
-              <Play className="h-3.5 w-3.5 shrink-0 text-[#8a6128]" aria-hidden="true" />
-            )}
-            <span>
-              {isPlaying
-                ? `Pause ${activeTrackLabel ?? 'Recitation'}`
-                : `Listen · ${activeTrackLabel ?? 'Surah Al-Fatihah'}`}
-            </span>
-          </button>
-
-          <button
-            type="button"
-            onClick={onNextTrack}
-            aria-label="Play next Quran Surah"
-            title="Next Surah"
-            data-testid="quran-audio-next"
-            className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-[2px] border border-[#c9a356]/65 bg-white text-[#6b4232] shadow-[0_6px_18px_rgba(74,15,28,0.06)] transition-colors duration-200 hover:border-[#9f7531] hover:bg-[#faf3e6] hover:text-[#4c0b19] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9f7531]"
-          >
-            <SkipForward className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
-        </div>
       </div>
     </section>
   );

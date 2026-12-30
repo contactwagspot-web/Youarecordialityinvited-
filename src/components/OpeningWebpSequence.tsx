@@ -326,26 +326,38 @@ export function OpeningWebpSequence({
           </p>
         </div>
 
-        {/* Delicate scroll cue — fades out immediately as user scrolls */}
+        {/* Delicate opening cue — tapping starts the nasheed (iOS Safari safe) & fades out on scroll */}
         <div
           aria-hidden={scrollStarted}
-          className={`pointer-events-none absolute inset-x-0 bottom-6 flex flex-col items-center gap-1.5 transition-opacity duration-500 ${
-            scrollStarted ? 'opacity-0' : 'opacity-100'
+          className={`absolute inset-x-0 bottom-6 z-20 flex flex-col items-center transition-opacity duration-500 ${
+            scrollStarted ? 'pointer-events-none opacity-0' : 'opacity-100'
           }`}
         >
-          <span
-            className="text-[11px] font-medium tracking-[0.28em] uppercase text-[#f8e7bc]"
-            style={{
-              fontFamily: 'var(--font-engraved)',
-              textShadow: '0 2px 12px rgba(10, 0, 3, 0.96), 0 0 22px rgba(10, 0, 3, 0.85)',
+          <button
+            type="button"
+            data-testid="opening-open-button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onFirstInteract?.();
+              window.scrollBy({ top: Math.round(window.innerHeight * 0.42), behavior: 'smooth' });
             }}
+            aria-label="Tap to open wedding invitation and play nasheed"
+            className="flex min-h-[44px] touch-manipulation flex-col items-center justify-center gap-1.5 px-4 py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f0d38c]"
           >
-            Scroll to open
-          </span>
-          <ChevronDown
-            className="h-4 w-4 animate-scroll-cue text-[#f0d38c] drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]"
-            aria-hidden="true"
-          />
+            <span
+              className="text-[11px] font-medium tracking-[0.24em] uppercase text-[#f8e7bc] sm:tracking-[0.28em]"
+              style={{
+                fontFamily: 'var(--font-engraved)',
+                textShadow: '0 2px 12px rgba(10, 0, 3, 0.96), 0 0 22px rgba(10, 0, 3, 0.85)',
+              }}
+            >
+              Tap to open
+            </span>
+            <ChevronDown
+              className="h-4 w-4 animate-scroll-cue text-[#f0d38c] drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]"
+              aria-hidden="true"
+            />
+          </button>
         </div>
       </div>
     </section>

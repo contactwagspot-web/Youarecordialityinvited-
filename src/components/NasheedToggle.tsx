@@ -2,22 +2,15 @@ import { Volume2, VolumeX } from 'lucide-react';
 
 interface NasheedToggleProps {
   isPlaying: boolean;
-  trackLabel?: string | null;
   onToggle: () => void;
 }
 
 /**
- * Refined floating sound switch anchored softly at the bottom-right corner.
- * Uses a generous 48px mobile touch target and clear On/Off feedback so guests
- * can immediately tell whether Quran recitation sound is active.
+ * Refined floating nasheed music toggle anchored softly at the bottom-right corner.
+ * Uses a generous 48px mobile touch target and clear On/Off state so guests can
+ * smoothly enable or pause the continuous background nasheed on any device.
  */
-export function NasheedToggle({ isPlaying, trackLabel, onToggle }: NasheedToggleProps) {
-  const desktopLabel = isPlaying
-    ? trackLabel
-      ? trackLabel.replace('Surah ', '')
-      : 'Sound On'
-    : 'Sound Off';
-
+export function NasheedToggle({ isPlaying, onToggle }: NasheedToggleProps) {
   return (
     <button
       type="button"
@@ -25,11 +18,7 @@ export function NasheedToggle({ isPlaying, trackLabel, onToggle }: NasheedToggle
         e.stopPropagation();
         onToggle();
       }}
-      aria-label={
-        isPlaying
-          ? `Mute ${trackLabel ?? 'Quran Surah recitation'}`
-          : 'Play Quran Surah recitation'
-      }
+      aria-label={isPlaying ? 'Pause nasheed music' : 'Play nasheed music'}
       aria-pressed={isPlaying}
       data-testid="nasheed-toggle"
       className={`fixed right-4 bottom-5 z-50 inline-flex h-12 min-w-[48px] touch-manipulation items-center justify-center gap-2 rounded-full border px-3.5 shadow-[0_10px_28px_rgba(24,3,8,0.34)] transition-all duration-200 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a356] sm:right-6 sm:bottom-6 ${
@@ -47,13 +36,13 @@ export function NasheedToggle({ isPlaying, trackLabel, onToggle }: NasheedToggle
         className="text-[10px] font-medium tracking-[0.16em] uppercase whitespace-nowrap sm:hidden"
         style={{ fontFamily: 'var(--font-engraved)' }}
       >
-        {isPlaying ? 'On' : 'Sound'}
+        {isPlaying ? 'On' : 'Music'}
       </span>
       <span
         className="hidden text-[10px] font-medium tracking-[0.18em] uppercase whitespace-nowrap sm:inline"
         style={{ fontFamily: 'var(--font-engraved)' }}
       >
-        {desktopLabel}
+        {isPlaying ? 'Music On' : 'Music Off'}
       </span>
     </button>
   );
